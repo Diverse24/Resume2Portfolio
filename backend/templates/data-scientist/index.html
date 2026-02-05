@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{name}} - Data Scientist Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: #ecf0f1;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+        
+        header .subtitle {
+            font-size: 1.4em;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            font-size: 1.05em;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-info a:hover {
+            opacity: 1;
+        }
+        
+        .section {
+            background: white;
+            margin: 35px 0;
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            font-weight: 400;
+        }
+        
+        .summary {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #34495e;
+            text-align: justify;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .skill-tag {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 0.95em;
+            display: inline-block;
+            font-weight: 500;
+        }
+        
+        .experience-item, .project-item, .education-item, .cert-item {
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .experience-item:last-child, .project-item:last-child, .education-item:last-child, .cert-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .experience-item h3, .project-item h3 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+        
+        .experience-item h4 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+        
+        .experience-item .date {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+        
+        .experience-item p {
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+        
+        .experience-item ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+        
+        .experience-item li {
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+        
+        .tech-tag {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            border: 1px solid #bdc3c7;
+        }
+        
+        .project-links {
+            margin-top: 18px;
+        }
+        
+        .project-link {
+            display: inline-block;
+            margin-right: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.05em;
+        }
+        
+        .project-link:hover {
+            color: #2980b9;
+        }
+        
+        .cert-item a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 1.05em;
+        }
+        
+        .cert-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .cert-item p {
+            color: #34495e;
+            font-size: 1.05em;
+        }
+        
+        .education-item p {
+            color: #34495e;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+        
+        .achievements ul {
+            margin-left: 25px;
+        }
+        
+        .achievements li {
+            margin-bottom: 12px;
+            color: #34495e;
+            font-size: 1.05em;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: #7f8c8d;
+            background: white;
+            margin-top: 35px;
+            border-top: 3px solid #ecf0f1;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            
+            .section {
+                padding: 30px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>{{name}}</h1>
+            <div class="subtitle">Data Scientist & Machine Learning Engineer</div>
+            <div class="contact-info">
+                <span id="email-link"></span>
+                <span id="phone-span"></span>
+                <span id="location-span"></span>
+                <span id="linkedin-link"></span>
+                <span id="github-link"></span>
+                <span id="website-link"></span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="section">
+            <h2>About</h2>
+            <div class="summary">{{summary}}</div>
+        </section>
+        
+        <section class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-container">{{skills}}</div>
+        </section>
+        
+        <section class="section">
+            <h2>Professional Experience</h2>
+            {{experience}}
+        </section>
+        
+        <section class="section">
+            <h2>Projects</h2>
+            {{projects}}
+        </section>
+        
+        <section class="section">
+            <h2>Education</h2>
+            {{education}}
+        </section>
+        
+        <section id="certifications-section" class="section" style="display: none;">
+            <h2>Certifications</h2>
+            {{certifications}}
+        </section>
+        
+        <section id="achievements-section" class="section achievements" style="display: none;">
+            <h2>Key Achievements</h2>
+            {{achievements}}
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 {{name}}. Generated by Resume2Portfolio.</p>
+        </div>
+    </footer>
+</body>
+</html>
